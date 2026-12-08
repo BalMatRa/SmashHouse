@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmashHouse — Seguimiento de Pedidos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="admin.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <path d="M16 44C16 25 31 16 50 16C69 16 84 25 84 44H16Z" fill="#DA291C"/>
+          <rect x="14" y="54" width="72" height="14" rx="7" fill="#2B1A12"/>
+          <path d="M16 74H84V80C84 85 80 89 75 89H25C20 89 16 85 16 80V74Z" fill="#DA291C"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">SmashHouse</span>
+        <span class="brand-subtitle">Seguimiento de Entrega</span>
+      </div>
+    </a>
+
+    <nav class="nav-pills" aria-label="Navegación principal">
+      <a href="admin.html" class="nav-link">Tomar pedido</a>
+      <a href="pedidos.html" class="nav-link active">Pedidos</a>
+      <a href="catalogo.html" class="nav-link">Menú</a>
+      <a href="historial.html" class="nav-link">Ventas</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-notificaciones" class="bell-btn" aria-label="Notificaciones de pedidos listos">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="bell-counter" class="bell-badge">0</span>
+      </button>
+      <button type="button" id="btn-logout" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.88rem;">Salir</button>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div style="margin-bottom: 22px;">
+      <h1 class="greeting-title">Seguimiento de pedidos</h1>
+      <p class="greeting-sub">Entrega las órdenes terminadas por cocina y consulta su avance en tiempo real.</p>
+    </div>
+
+    <div class="orders-split">
+      <section class="section-panel" aria-labelledby="heading-ready">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h2 id="heading-ready" style="font-size: 1.25rem; font-weight: 800; color: var(--sh-green);">✅ Listas para entregar</h2>
+          <span id="count-ready" class="folio-badge" style="background: var(--sh-green); color: #FFF;">0</span>
+        </div>
+        <div id="list-ready-orders"></div>
+      </section>
+
+      <section class="section-panel" aria-labelledby="heading-cooking">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h2 id="heading-cooking" style="font-size: 1.25rem; font-weight: 800;">🔥 En cocina</h2>
+          <span id="count-cooking" class="folio-badge">0</span>
+        </div>
+        <div id="list-cooking-orders"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal-reprint" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 760px;">
+      <div class="modal-header">
+        <h2 style="font-size: 1.2rem; font-weight: 800;">Tickets del pedido</h2>
+        <button type="button" id="btn-close-reprint" class="btn btn-ghost">✕</button>
+      </div>
+      <div id="print-tickets-area" class="tickets-preview-grid"></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-do-reprint" class="btn btn-secondary">🖨️ Imprimir</button>
+        <button type="button" id="btn-done-reprint" class="btn btn-primary">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>

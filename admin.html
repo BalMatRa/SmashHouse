@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmashHouse — Tomar pedido (Caja)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <a href="admin.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <path d="M16 44C16 25 31 16 50 16C69 16 84 25 84 44H16Z" fill="#DA291C"/>
+          <rect x="14" y="54" width="72" height="14" rx="7" fill="#2B1A12"/>
+          <path d="M16 74H84V80C84 85 80 89 75 89H25C20 89 16 85 16 80V74Z" fill="#DA291C"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">SmashHouse</span>
+        <span class="brand-subtitle">Punto de Venta · Caja</span>
+      </div>
+    </a>
+
+    <nav class="nav-pills" aria-label="Navegación principal">
+      <a href="admin.html" class="nav-link active">Tomar pedido</a>
+      <a href="pedidos.html" class="nav-link">Pedidos</a>
+      <a href="catalogo.html" class="nav-link">Menú</a>
+      <a href="historial.html" class="nav-link">Ventas</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <a href="pedidos.html" id="btn-notificaciones" class="bell-btn" aria-label="Ver pedidos listos para entregar" title="Pedidos listos">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="bell-counter" class="bell-badge">0</span>
+      </a>
+
+      <button type="button" id="btn-logout" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.88rem;">
+        Salir
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner destacado cuando cocina marca una orden Terminada -->
+  <div id="ready-alert-banner" class="ready-banner" role="status" aria-live="polite" style="display: none;">
+    <span id="ready-alert-text">¡Orden lista en cocina!</span>
+    <a href="pedidos.html" class="btn btn-secondary" style="padding: 6px 16px; min-height: 36px; font-size: 0.88rem;">
+      Ir a entregar
+    </a>
+  </div>
+
+  <!-- Layout Principal: Menú + Carrito Lateral -->
+  <div class="pos-layout">
+    <main class="pos-menu-area">
+      <div class="greeting-banner">
+        <h1 id="greeting-title" class="greeting-title">¡Hola! ¿Qué se te antoja?</h1>
+        <p class="greeting-sub">Toca un platillo para personalizarlo o agregarlo al pedido.</p>
+      </div>
+
+      <!-- Chips de Categorías -->
+      <div class="category-chips" role="tablist" aria-label="Categorías del menú" id="category-chips">
+        <button type="button" class="cat-chip active" data-category="Todo">Todo</button>
+        <button type="button" class="cat-chip" data-category="Hamburguesas">Hamburguesas</button>
+        <button type="button" class="cat-chip" data-category="Hot Dogs">Hot Dogs</button>
+        <button type="button" class="cat-chip" data-category="Combos">Combos</button>
+        <button type="button" class="cat-chip" data-category="Complementos">Complementos</button>
+        <button type="button" class="cat-chip" data-category="Bebidas">Bebidas</button>
+        <button type="button" class="cat-chip" data-category="Postres">Postres</button>
+      </div>
+
+      <!-- Cuadrícula de Productos -->
+      <section id="products-grid" class="products-grid" aria-label="Platillos disponibles"></section>
+    </main>
+
+    <!-- Carrito Lateral Fijo -->
+    <aside id="cart-sidebar" class="cart-sidebar" aria-label="Pedido actual">
+      <div class="cart-header">
+        <div>
+          <strong style="font-size: 1.15rem;">Pedido actual</strong>
+          <button type="button" id="btn-close-mobile-cart" class="btn btn-ghost" style="display: none; margin-left: 8px;">✕ Cerrar</button>
+        </div>
+        <span id="current-folio-badge" class="folio-badge" data-folio="H-001">H-001</span>
+      </div>
+
+      <div class="order-meta-box">
+        <div class="segmented-control" role="group" aria-label="Tipo de consumo">
+          <button type="button" id="btn-type-dinein" class="seg-btn active" data-order-type="Comer aquí">Comer aquí</button>
+          <button type="button" id="btn-type-takeout" class="seg-btn" data-order-type="Para llevar">Para llevar</button>
+        </div>
+        <input
+          type="text"
+          id="input-customer-name"
+          class="form-control"
+          placeholder="Nombre del cliente (opcional)"
+          style="min-height: 42px; padding: 8px 14px; background: #FFF;"
+        >
+      </div>
+
+      <!-- Líneas del Carrito -->
+      <div id="cart-items-list" class="cart-items-list"></div>
+
+      <!-- Notas para Cocina con atajos rápidos -->
+      <div class="cart-notes-area">
+        <div class="quick-notes">
+          <button type="button" class="quick-note-chip" data-quick-note="Aderezos aparte">+ Aderezos aparte</button>
+          <button type="button" class="quick-note-chip" data-quick-note="Sin servilletas">+ Sin servilletas</button>
+        </div>
+        <input
+          type="text"
+          id="input-order-notes"
+          class="form-control"
+          placeholder="Notas especiales para cocina..."
+          style="min-height: 40px; padding: 8px 12px; font-size: 0.88rem;"
+        >
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span style="font-weight: 700; color: var(--sh-brown-light);">Total a pagar</span>
+          <span id="cart-total-amount" class="cart-total-amount">$0</span>
+        </div>
+        <div class="cart-action-btns">
+          <button type="button" id="btn-clear-cart" class="btn btn-outline" style="padding: 12px 16px;">
+            Vaciar
+          </button>
+          <button type="button" id="btn-cobrar" class="btn btn-primary" disabled>
+            Cobrar $0
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Botón Flotante en Móvil / Tableta Pequeña -->
+  <button type="button" id="btn-mobile-cart-fab" class="mobile-cart-fab">
+    <span id="mobile-fab-count">Ver pedido (0)</span>
+    <span id="mobile-fab-total">$0</span>
+  </button>
+
+  <!-- ======================================================================
+       MODAL DE PERSONALIZACIÓN + ESCENA DE FÍSICA 2D DE INGREDIENTES
+       ====================================================================== -->
+  <div id="modal-customizer" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cust-modal-title">
+    <div id="customizer-modal-dialog" class="modal-dialog">
+      <!-- Canvas transparente encima de TODO el modal (pointer-events: none) -->
+      <canvas id="ingredients-physics-canvas" class="physics-scene-overlay"></canvas>
+
+      <div class="modal-header">
+        <div>
+          <h2 id="cust-modal-title" style="font-size: 1.3rem; font-weight: 800;">Personalizar platillo</h2>
+          <span id="cust-modal-subtitle" style="font-size: 0.85rem; color: var(--sh-brown-light);">Arma tu orden a tu gusto</span>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" id="btn-toggle-anim-sound" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;" title="Silenciar efectos de sonido">
+            🔊 Sonido
+          </button>
+          <button type="button" id="btn-close-customizer" class="btn btn-ghost" aria-label="Cerrar ventana">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body-customizer">
+        <!-- Vista previa izquierda donde caen y se apilan los ingredientes -->
+        <div class="preview-stage">
+          <div style="text-align: center;">
+            <span id="cust-base-price-badge" class="folio-badge" style="background: var(--sh-yellow); color: var(--sh-brown);">$80</span>
+          </div>
+          <div id="stage-target-zone" class="stage-target-zone" aria-hidden="true"></div>
+          <small style="color: var(--sh-brown-light); text-align: center; font-size: 0.78rem;">
+            Toca ingredientes o extras para verlos caer
+          </small>
+        </div>
+
+        <!-- Opciones de personalización -->
+        <div class="customizer-options" id="customizer-options-container"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="qty-stepper">
+          <button type="button" id="btn-cust-minus" class="qty-btn" aria-label="Disminuir cantidad">−</button>
+          <span id="cust-qty-val" class="qty-val">1</span>
+          <button type="button" id="btn-cust-plus" class="qty-btn" aria-label="Aumentar cantidad">+</button>
+        </div>
+
+        <button type="button" id="btn-add-to-cart" class="btn btn-primary" style="flex: 1; max-width: 340px;">
+          Agregar al pedido · $80
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE COBRO (EFECTIVO, TARJETA, TRANSFERENCIA)
+       ====================================================================== -->
+  <div id="modal-checkout" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="modal-dialog" style="max-width: 540px;">
+      <div class="modal-header">
+        <h2 id="checkout-title" style="font-size: 1.3rem; font-weight: 800;">Cobrar pedido <span id="checkout-folio-label">H-001</span></h2>
+        <button type="button" id="btn-close-checkout" class="btn btn-ghost" aria-label="Cerrar cobro">✕</button>
+      </div>
+
+      <div style="padding: 24px; overflow-y: auto;">
+        <div style="text-align: center; background: var(--sh-cream); padding: 16px; border-radius: var(--sh-radius-md);">
+          <span style="font-size: 0.9rem; color: var(--sh-brown-light); font-weight: 600;">Total a cobrar</span>
+          <div id="checkout-total-display" style="font-size: 2.3rem; font-weight: 800; color: var(--sh-brown);">$0</div>
+        </div>
+
+        <p style="font-weight: 700; margin-top: 18px;">Selecciona la forma de pago:</p>
+        <div class="payment-methods-grid" role="radiogroup" aria-label="Forma de pago">
+          <button type="button" class="pay-method-card selected" data-pay-method="Efectivo">
+            <span style="font-size: 1.6rem;">💵</span>
+            <span>Efectivo</span>
+          </button>
+          <button type="button" class="pay-method-card" data-pay-method="Tarjeta">
+            <span style="font-size: 1.6rem;">💳</span>
+            <span>Tarjeta</span>
+          </button>
+          <button type="button" class="pay-method-card" data-pay-method="Transferencia">
+            <span style="font-size: 1.6rem;">📱</span>
+            <span>Transferencia</span>
+          </button>
+        </div>
+
+        <!-- Campo de efectivo y cambio -->
+        <div id="cash-payment-box" style="background: var(--sh-cream); padding: 16px; border-radius: var(--sh-radius-md); margin-top: 12px;">
+          <label for="input-cash-received" class="form-label">¿Con cuánto paga el cliente?</label>
+          <input type="number" id="input-cash-received" class="form-control" min="0" step="1" placeholder="Ej. 200">
+          <div style="display: flex; gap: 8px; margin-top: 8px;">
+            <button type="button" class="quick-note-chip" data-cash-preset="exact">Exacto</button>
+            <button type="button" class="quick-note-chip" data-cash-preset="100">$100</button>
+            <button type="button" class="quick-note-chip" data-cash-preset="200">$200</button>
+            <button type="button" class="quick-note-chip" data-cash-preset="500">$500</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-top: 14px; font-weight: 800; font-size: 1.15rem;">
+            <span>Cambio a devolver:</span>
+            <span id="checkout-change-display" style="color: var(--sh-green);">$0</span>
+          </div>
+          <p id="cash-error-msg" style="color: var(--sh-red); font-size: 0.85rem; font-weight: 600; margin-top: 6px; display: none;"></p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-checkout" class="btn btn-outline">Cancelar</button>
+        <button type="button" id="btn-confirm-payment" class="btn btn-primary" style="flex: 1;">
+          Confirmar y enviar a cocina
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DE TICKETS TÉRMICOS (CLIENTE + COCINERO)
+       ====================================================================== -->
+  <div id="modal-tickets" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tickets-modal-title">
+    <div class="modal-dialog" style="max-width: 760px;">
+      <div class="modal-header">
+        <h2 id="tickets-modal-title" style="font-size: 1.25rem; font-weight: 800;">¡Pedido enviado a cocina!</h2>
+        <button type="button" id="btn-close-tickets" class="btn btn-ghost">✕</button>
+      </div>
+
+      <div id="print-tickets-area" class="tickets-preview-grid"></div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-print-tickets" class="btn btn-secondary">
+          🖨️ Imprimir tickets
+        </button>
+        <button type="button" id="btn-done-tickets" class="btn btn-primary">
+          Listo, nuevo pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/animacion-ingredientes.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

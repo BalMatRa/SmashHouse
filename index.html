@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmashHouse — Iniciar sesión</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+
+  <main class="login-card" aria-labelledby="login-heading">
+    <div class="login-header">
+      <div class="login-logo-big" aria-hidden="true">
+        <svg width="52" height="52" viewBox="0 0 100 100" fill="none">
+          <path d="M16 44C16 25 31 16 50 16C69 16 84 25 84 44H16Z" fill="#DA291C"/>
+          <path d="M12 50C22 45 32 55 42 50C52 45 62 55 72 50C80 46 85 50 88 51" stroke="#1E8E3E" stroke-width="7" stroke-linecap="round"/>
+          <rect x="14" y="57" width="72" height="14" rx="7" fill="#2B1A12"/>
+          <path d="M16 75H84V80C84 85 80 89 75 89H25C20 89 16 85 16 80V75Z" fill="#DA291C"/>
+        </svg>
+      </div>
+      <h1 id="login-heading" class="brand-title" style="font-size: 1.8rem;">SmashHouse</h1>
+      <p class="greeting-sub">Sistema interno de pedidos y cocina</p>
+    </div>
+
+    <div id="login-notice" class="alert-box alert-warning" role="status" aria-live="polite" style="display: none;"></div>
+    <div id="login-error" class="alert-box alert-error" role="alert" aria-live="assertive" style="display: none;"></div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="input-username" class="form-label">Usuario</label>
+        <input type="text" id="input-username" class="form-control" placeholder="Ej. admin o cocinero" autocomplete="username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="input-password" class="form-label">Contraseña</label>
+        <div class="input-wrapper">
+          <input type="password" id="input-password" class="form-control" placeholder="Ingresa tu contraseña" autocomplete="current-password" style="padding-right: 90px;" required>
+          <button type="button" id="btn-toggle-password" class="toggle-pass-btn" aria-label="Mostrar u ocultar contraseña">Mostrar</button>
+        </div>
+      </div>
+
+      <button type="submit" id="btn-login" class="btn btn-primary" style="width: 100%; margin-top: 8px; font-size: 1.08rem;">
+        Entrar al sistema
+      </button>
+    </form>
+
+    <details class="demo-accounts">
+      <summary>Ver cuentas de prueba rápidas</summary>
+      <div class="demo-chip-list">
+        <button type="button" class="demo-chip" data-fill-user="admin" data-fill-pass="admin123">
+          <strong>Caja / Admin</strong><br>
+          <span>admin / admin123</span>
+        </button>
+        <button type="button" class="demo-chip" data-fill-user="cocinero" data-fill-pass="cocina123">
+          <strong>Cocina</strong><br>
+          <span>cocinero / cocina123</span>
+        </button>
+      </div>
+    </details>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

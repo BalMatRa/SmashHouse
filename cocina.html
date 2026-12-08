@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmashHouse — Tablero de Cocina</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="kitchen-theme">
+
+  <header class="topbar">
+    <a href="cocina.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <path d="M16 44C16 25 31 16 50 16C69 16 84 25 84 44H16Z" fill="#DA291C"/>
+          <rect x="14" y="54" width="72" height="14" rx="7" fill="#2B1A12"/>
+          <path d="M16 74H84V80C84 85 80 89 75 89H25C20 89 16 85 16 80V74Z" fill="#DA291C"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">SmashHouse</span>
+        <span class="brand-subtitle">Parrilla y Preparación</span>
+      </div>
+    </a>
+
+    <nav class="nav-pills" aria-label="Navegación de cocina">
+      <a href="cocina.html" class="nav-link active">Cocina</a>
+      <a href="historial.html" class="nav-link">Historial</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-kitchen-sound" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">🔊 Aviso sonoro activo</button>
+      <button type="button" id="btn-logout" class="btn btn-outline" style="background: #382318; color: #FFF7EA; border-color: #593A2A; padding: 8px 16px; font-size: 0.88rem;">Salir</button>
+    </div>
+  </header>
+
+  <main class="kitchen-board" aria-label="Tablero de comandas">
+    <section class="kitchen-column" aria-labelledby="col-pending-title">
+      <div class="k-col-header">
+        <h1 id="col-pending-title" style="font-size: 1.15rem;">🔴 Pendientes</h1>
+        <span id="k-count-pending" class="k-count-pill">0</span>
+      </div>
+      <div id="k-list-pending" style="display: flex; flex-direction: column; gap: 14px;"></div>
+    </section>
+
+    <section class="kitchen-column" aria-labelledby="col-prep-title">
+      <div class="k-col-header">
+        <h2 id="col-prep-title" style="font-size: 1.15rem;">🔥 En preparación</h2>
+        <span id="k-count-prep" class="k-count-pill">0</span>
+      </div>
+      <div id="k-list-prep" style="display: flex; flex-direction: column; gap: 14px;"></div>
+    </section>
+
+    <section class="kitchen-column" aria-labelledby="col-done-title">
+      <div class="k-col-header">
+        <h2 id="col-done-title" style="font-size: 1.15rem;">✅ Terminadas</h2>
+        <span id="k-count-done" class="k-count-pill">0</span>
+      </div>
+      <div id="k-list-done" style="display: flex; flex-direction: column; gap: 14px;"></div>
+    </section>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/cocina.js"></script>
+</body>
+</html>

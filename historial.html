@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmashHouse — Ventas e Historial</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="#" id="brand-home-link" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <path d="M16 44C16 25 31 16 50 16C69 16 84 25 84 44H16Z" fill="#DA291C"/>
+          <rect x="14" y="54" width="72" height="14" rx="7" fill="#2B1A12"/>
+          <path d="M16 74H84V80C84 85 80 89 75 89H25C20 89 16 85 16 80V74Z" fill="#DA291C"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">SmashHouse</span>
+        <span id="role-subtitle" class="brand-subtitle">Historial de Órdenes</span>
+      </div>
+    </a>
+
+    <nav id="dynamic-nav" class="nav-pills" aria-label="Navegación principal"></nav>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-logout" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.88rem;">Salir</button>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div style="margin-bottom: 20px;">
+      <h1 id="history-page-title" class="greeting-title">Ventas e historial</h1>
+      <p class="greeting-sub">Consulta las órdenes registradas (registro de solo lectura).</p>
+    </div>
+
+    <!-- Filtros de Periodo y Buscador -->
+    <section class="section-panel" style="margin-bottom: 22px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+        <div class="category-chips" style="margin-bottom: 0; padding-bottom: 0;" id="date-filter-chips">
+          <button type="button" class="cat-chip active" data-range="today">Hoy</button>
+          <button type="button" class="cat-chip" data-range="7days">Últimos 7 días</button>
+          <button type="button" class="cat-chip" data-range="all">Todo</button>
+          <button type="button" class="cat-chip" data-range="custom">Elegir fechas</button>
+        </div>
+
+        <input
+          type="search"
+          id="input-search-orders"
+          class="form-control"
+          placeholder="Buscar por folio (H-001) o cliente..."
+          style="max-width: 310px;"
+        >
+      </div>
+
+      <!-- Rango personalizado -->
+      <div id="custom-date-box" style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--sh-border); gap: 12px; align-items: flex-end; flex-wrap: wrap;">
+        <div>
+          <label for="date-from" class="form-label">Desde</label>
+          <input type="date" id="date-from" class="form-control">
+        </div>
+        <div>
+          <label for="date-to" class="form-label">Hasta</label>
+          <input type="date" id="date-to" class="form-control">
+        </div>
+        <button type="button" id="btn-apply-dates" class="btn btn-secondary">Aplicar fechas</button>
+        <span id="date-range-error" style="color: var(--sh-red); font-weight: 600; font-size: 0.88rem;"></span>
+      </div>
+    </section>
+
+    <!-- Sección exclusiva Administrador: KPIs y Gráficas -->
+    <div id="admin-analytics-section">
+      <section class="kpi-grid" aria-label="Indicadores de venta">
+        <div class="kpi-card">
+          <span style="font-size: 0.88rem; font-weight: 600; color: var(--sh-brown-light);">Ventas del periodo</span>
+          <div id="kpi-total-sales" class="kpi-value">$0</div>
+        </div>
+        <div class="kpi-card">
+          <span style="font-size: 0.88rem; font-weight: 600; color: var(--sh-brown-light);">Número de órdenes</span>
+          <div id="kpi-order-count" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <span style="font-size: 0.88rem; font-weight: 600; color: var(--sh-brown-light);">Ticket promedio</span>
+          <div id="kpi-avg-ticket" class="kpi-value">$0</div>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="section-panel">
+          <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 10px;">Ventas por día</h2>
+          <div id="chart-daily-bars" class="bar-chart-area"></div>
+        </div>
+        <div class="section-panel">
+          <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 14px;">Por forma de pago</h2>
+          <div id="chart-payment-bars" style="display: flex; flex-direction: column; gap: 14px;"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tabla de Órdenes -->
+    <section class="section-panel" style="overflow-x: auto;">
+      <table class="data-table" id="orders-history-table">
+        <thead id="history-table-head"></thead>
+        <tbody id="history-table-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Modal Ver Tickets -->
+  <div id="modal-history-tickets" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 760px;">
+      <div class="modal-header">
+        <h2 style="font-size: 1.2rem; font-weight: 800;">Comprobantes de orden</h2>
+        <button type="button" id="btn-close-hist-modal" class="btn btn-ghost">✕</button>
+      </div>
+      <div id="print-tickets-area" class="tickets-preview-grid"></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-print-hist" class="btn btn-secondary">🖨️ Imprimir</button>
+        <button type="button" id="btn-done-hist" class="btn btn-primary">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/historial.js"></script>
+</body>
+</html>

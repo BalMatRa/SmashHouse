@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmashHouse — Administración del Menú</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="admin.html" class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <path d="M16 44C16 25 31 16 50 16C69 16 84 25 84 44H16Z" fill="#DA291C"/>
+          <rect x="14" y="54" width="72" height="14" rx="7" fill="#2B1A12"/>
+          <path d="M16 74H84V80C84 85 80 89 75 89H25C20 89 16 85 16 80V74Z" fill="#DA291C"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">SmashHouse</span>
+        <span class="brand-subtitle">Catálogo de Productos</span>
+      </div>
+    </a>
+
+    <nav class="nav-pills" aria-label="Navegación principal">
+      <a href="admin.html" class="nav-link">Tomar pedido</a>
+      <a href="pedidos.html" class="nav-link">Pedidos</a>
+      <a href="catalogo.html" class="nav-link active">Menú</a>
+      <a href="historial.html" class="nav-link">Ventas</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" id="btn-notificaciones" class="bell-btn" aria-label="Notificaciones">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="bell-counter" class="bell-badge">0</span>
+      </button>
+      <button type="button" id="btn-logout" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.88rem;">Salir</button>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;">
+      <div>
+        <h1 class="greeting-title">Menú de SmashHouse</h1>
+        <p class="greeting-sub">Activa, edita o crea nuevos platillos (máximo 10 activos simultáneos).</p>
+      </div>
+      <button type="button" id="btn-new-product" class="btn btn-primary">+ Nuevo platillo</button>
+    </div>
+
+    <!-- Medidor X de 10 artículos activos -->
+    <section class="meter-card" aria-live="polite">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <strong id="active-meter-label" style="font-size: 1.1rem;">7 de 10 artículos activos</strong>
+        <span id="active-meter-hint" style="font-size: 0.85rem; color: var(--sh-brown-light);">Disponibles para caja</span>
+      </div>
+      <div class="meter-track">
+        <div id="active-meter-fill" class="meter-fill" style="width: 70%;"></div>
+      </div>
+    </section>
+
+    <!-- Lista de Productos del Catálogo -->
+    <section id="catalog-list" class="products-grid" aria-label="Artículos del catálogo"></section>
+  </main>
+
+  <!-- Modal Crear / Editar Platillo -->
+  <div id="modal-product-form" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="prod-form-title">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div class="modal-header">
+        <h2 id="prod-form-title" style="font-size: 1.25rem; font-weight: 800;">Nuevo platillo</h2>
+        <button type="button" id="btn-close-prod-modal" class="btn btn-ghost">✕</button>
+      </div>
+
+      <form id="product-form" style="padding: 24px; overflow-y: auto;" novalidate>
+        <div id="prod-form-error" class="alert-box alert-error" style="display: none;" role="alert"></div>
+
+        <div class="form-group">
+          <label for="prod-name" class="form-label">Nombre del platillo *</label>
+          <input type="text" id="prod-name" class="form-control" placeholder="Ej. Smash Doble Queso" required>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="form-group">
+            <label for="prod-category" class="form-label">Categoría *</label>
+            <select id="prod-category" class="form-control">
+              <option value="Hamburguesas">Hamburguesas</option>
+              <option value="Hot Dogs">Hot Dogs</option>
+                <option value="Combos">Combos</option>
+              <option value="Complementos">Complementos</option>
+              <option value="Bebidas">Bebidas</option>
+              <option value="Postres">Postres</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prod-price" class="form-label">Precio ($ MXN) *</label>
+            <input type="number" id="prod-price" class="form-control" min="1" max="9999" step="1" placeholder="95" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-desc" class="form-label">Descripción corta</label>
+          <textarea id="prod-desc" class="form-control" rows="3" placeholder="Ingredientes y preparación..."></textarea>
+          <small style="color: var(--sh-brown-light);">Es solo texto para el menú. El dibujo se elige abajo.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-illus" class="form-label">Dibujo del platillo en caja *</label>
+          <div style="display: grid; grid-template-columns: 1fr 96px; gap: 12px; align-items: center;">
+            <select id="prod-illus" class="form-control"></select>
+            <div id="prod-illus-preview" class="product-illus" style="height: 96px; padding: 4px; margin: 0;" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="form-group" id="prod-variants-group" style="display:none;">
+          <span class="form-label">Opciones y precios (por ejemplo sabores, malteadas o tipos de postre)</span>
+          <div id="prod-variants-list" style="display:grid;gap:8px;"></div>
+          <small style="color: var(--sh-brown-light);">El precio de cada opción es el que se cobra en caja.</small>
+        </div>
+
+        <div class="form-group" id="prod-base-group">
+          <span class="form-label">Ingredientes que lleva (caen sobre el platillo, en este orden)</span>
+          <div id="prod-base-list" class="option-pills-grid"></div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px;">
+          <button type="button" id="btn-cancel-prod-modal" class="btn btn-outline">Cancelar</button>
+          <button type="submit" id="btn-save-product" class="btn btn-primary">Guardar platillo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>
